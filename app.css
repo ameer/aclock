@@ -1,0 +1,115 @@
+/* Font by: https://github.com/mrudelle/wordclock-stencil-mono */
+@font-face {
+    font-family: 'Wordclock Stencil Mono';
+    src: url('font/WordclockStencilMono-Regular.woff2') format('woff2');
+    font-display: swap;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* ---------- Page ---------- */
+
+:root {
+    --page: #191d24;
+}
+
+body {
+    margin: 0;
+    font-family: 'Wordclock Stencil Mono', Courier, monospace;
+    background-color: var(--page);
+    /* lamp on a wall: lighter behind the clock, darker corners */
+    background-image: radial-gradient(ellipse at 50% 45%,
+        #2a303a 0%,
+        var(--page) 45%,
+        #0b0d10 100%);
+}
+
+#app {
+    min-height: 100vh; /* fallback for browsers without dvh */
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+}
+
+/* ---------- Clock face ----------
+   Colors and textures come from the theme files (themes/*.css). */
+
+@property --texture {
+    syntax: '<url>';
+    inherits: true;
+    initial-value: url('');
+}
+
+#clock {
+    --size: min(90vmin, 900px);
+    --size: min(90dvmin, 900px);
+
+    position: relative;
+    container-type: inline-size;
+    width: var(--size);
+    aspect-ratio: 1;
+    padding: calc(var(--size) * 0.06);
+    border-radius: calc(var(--size) * 0.006);
+
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    grid-template-rows: repeat(11, 1fr);
+    place-items: center;
+
+    background-color: var(--face);
+    background-image:
+        var(--texture),
+        var(--sheen),
+        linear-gradient(rgb(255 255 255 / .03), rgb(0 0 0 / .12));
+
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / .18),
+        inset 0 -1px 0 rgb(0 0 0 / .5),
+        inset 0 0 0 1px rgb(255 255 255 / .04),
+        0 1px 2px rgb(0 0 0 / .6),
+        0 12px 24px -6px rgb(0 0 0 / .5),
+        0 40px 80px -20px rgb(0 0 0 / .7);
+}
+
+/* Screws */
+#clock::after {
+    --inset: calc(var(--size) * 0.035);
+    --r: calc(var(--size) * 0.0035);
+    --dot: var(--screw) var(--r), transparent calc(var(--r) + 1px);
+    --far: calc(100% - var(--inset));
+
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at var(--inset) var(--inset), var(--dot)),
+        radial-gradient(circle at var(--far)   var(--inset), var(--dot)),
+        radial-gradient(circle at var(--inset) var(--far),   var(--dot)),
+        radial-gradient(circle at var(--far)   var(--far),   var(--dot));
+}
+
+/* ---------- Letters ---------- */
+
+.letter {
+    position: relative;
+    font-size: 6cqi;
+    line-height: 1;
+    color: var(--letter-off);
+    text-shadow: var(--letter-off-shadow);
+    transition: color .3s ease-in-out, text-shadow .3s ease-in-out;
+}
+
+.letter.on {
+    color: var(--letter-on);
+    text-shadow: var(--glow);
+}
+
+.letter:nth-child(1 of [data-word="oclock"])::before {
+    content: "'";
+    position: absolute;
+    top: -1cqmin;
+    left: 100%;
+}
